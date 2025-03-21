@@ -164,8 +164,8 @@ plt.show()
 
 If everything went well, you should get the following plots (for 3 inclinations $`i = 20, \, 60, \, \text{and} \, 80 \, \mathrm{deg}`$, respectively)
 
-![simple_disc_incl_80](uploads/2ef96f2ff6404fb65ff062af82c6abc4/simple_disc_incl_80.png)
+![simple_disc_incl_20](uploads/03521e004b3549ed6cb5eb0d19202abb/simple_disc_incl_20.png)
 
 ![simple_disc_incl_60](uploads/7a267ec15155a00f9f9431896c6fc615/simple_disc_incl_60.png)
 
-![simple_disc_incl_20](uploads/03521e004b3549ed6cb5eb0d19202abb/simple_disc_incl_20.png)
+![simple_disc_incl_80](uploads/2ef96f2ff6404fb65ff062af82c6abc4/simple_disc_incl_80.png)
