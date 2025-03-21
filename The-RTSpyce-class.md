@@ -50,11 +50,11 @@ Also note that the software only accepts regular grids (not adaptive grids like 
 
 ### Optical properties of the circumstellar matter
 
-The user must provide the source function $`S_\nu`$ and the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ for each vertices of the CS grid and each frequency. Along with the, we provide a set of functions for computing the continuum source function and extinction for dust and gas[^5].
+You must provide the source function $`S_\nu`$ and the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ for each vertices of the CS grid and each frequency. Along with the main `RTSpyce` class, we also provide two modules `gas` and `dust` to help you to compute the continuum source function and extinction coefficient for a wide variety of dust and gas.
 
 ### The image plane
 
-The software only accepts two 1D-array array, for the $`x`$ and $`y`$ coordinate of each pixel, respectively. The reason of this is to be able to compute the specific intensity map of any pixel distribution (see ...). Because of the axis-symmetric symmetry, only the inclination $`i`$ (see Fig. 1) is required to define the orientation of image plane.
+The software only accepts two 1D-array array, for the $`x`$ and $`y`$ coordinate of each pixel, respectively. The reason of this is to be able to compute the specific intensity map of any pixel distribution **(link)**. Because of the axis-symmetric symmetry, only the inclination $`i`$ is required to define the orientation of image plane.
 
 ### The stellar intensity 
 
