@@ -45,7 +45,7 @@ import constants as ct
 	
 The first thing we need to do is to define the circumstellar grid. To simulate the inner disc cavity between $`R_\mathrm{\star}`$ and $`r_\mathrm{in}`$, we use two radial points at $`r = R_\mathrm{\star}`$ and $`r = r_\mathrm{in} - \Delta r`$. Note that the analytical discontinuity is approximated by a linear variation of  between $`r = r_\mathrm{in} - \Delta r`$ and $`r = r_\mathrm{in}`$. 
 
-We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The azimutal points are sample according to an $`\acos`$ function to increase the angular resolution towards the disc midplane.
+We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The azimutal points are sample according to an $`\arccos`$ function to increase the angular resolution towards the disc midplane.
 
 ```python
 r_star = 1.
