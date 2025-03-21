@@ -1,4 +1,4 @@
-The software in encapsulated in the `RTSpyce` that can be simply called as follows,
+The software in incapsulated in the `RTSpyce` that can be simply called as follows:
 
 ```python
 foo = RTSpyce(r, theta)
@@ -6,11 +6,24 @@ foo = RTSpyce(r, theta)
 
 Here `foo` is an instance of the `RTSpyce` class. The instance is initialised with the circumstellar grid.
 
-The class contains several methods that allows you to independently perform all the operations listed in **Figure blabla**. However, you can call the master method that would directly compute the intensity map
+The class contains several methods that allows you to independently perform all the operations presented in **Figure blabla**, to have more control on what to update when modelling an object:
 
 ```python
+s, r_s, theta_s, idx_star = foo.intersections_with_grid(x, y, incl)
 
+S_s, Kext_s = foo.interpolation_along_rays(r_s, theta_s, S, Kext)
+
+dtau_s, tau_s = foo.tau_along_rays(s, Kext_s)
+
+intensity_map = foo.integration_along_rays(dtau_s, tau_s, S_s, Kext_s, idx_star, I_star)
 ```
+
+You can however call directly a master method that would directly sequentially perform all these tasks for you:
+
+```python
+intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
+```
+
 The following table summarises the differents inputs/ouputs (I/O) for the class:
 
 | I/O | Description | Symbol | Data type (shape)
