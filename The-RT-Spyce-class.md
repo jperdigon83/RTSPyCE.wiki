@@ -1,3 +1,6 @@
+---
+title: The RT Spyce class
+---
 The software in encapsulated in the `RTSpyce` that can be simply called as follows:
 
 ```python
