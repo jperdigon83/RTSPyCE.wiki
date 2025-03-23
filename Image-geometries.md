@@ -1,6 +1,7 @@
 ---
 title: Image Geometries
 ---
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. In its simplest form, the integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can be approximated with the following mid-point rule,
 
 ```math
@@ -21,7 +22,7 @@ There are simple non uniform pixel sampling that can be used to fully resolve al
 ![image_geometry](uploads/9a3043a183e6b7e6b9b181a6a24d4759/image_geometry.png)
 **Figure 1.** _Examples of different pixel samplings, (left) Cartesian, (middle) Polar, (right) Elliptic._ 
 
-The `RTSpyce` requires the $`(x, \, y)`$ Cartesian coordinates. If we use a different coordinate system $`(u, \, v)`$ to sample our image plane, we then need to perform a change of variables. For For the polar geometry,
+The `RTSpyce` classes requires you to provide the $`(x, \, y)`$ Cartesian coordinates for each pixel. If we use a different non-uniform coordinate system $`(u, \, v)`$ to sample our image plane, we then need to provide $`(x(u, \, v), \,  y(u, \, v))`$. For the polar geometry (see **Figure 2)**,
 
 ```math
 x = u \, \cos(v), \quad y = u \, \sin(v), \quad \Delta \mathcal{S} = u \, \Delta u \, \Delta v.
@@ -32,6 +33,9 @@ For the elliptic geometry,
 ```math
 x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \mathcal{S} = a^2 \left( \sinh^2(u) \, \cos^2(v) + \cosh^2(u) \, \sin^2(v) \right) \Delta u \, \Delta v.
 ```
+
+The $`\Delta \mathcal{S}`$ is also required for 
+
 ![pixel_geometry](uploads/bb7d111cf4c76edc54b814e676cafee7/pixel_geometry.png)
 **Figure 2.** _Pixel geometry in Cartesian (left), Polar (Middle) and Elliptic (Right) sampling._
 
