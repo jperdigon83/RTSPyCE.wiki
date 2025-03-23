@@ -1,6 +1,7 @@
 ---
 title: The RT Spyce class
 ---
+
 The software in encapsulated in the `RTSpyce` that can be simply called as follows:
 
 ```python
@@ -50,6 +51,8 @@ The CS grid uses the spherical coordinates system. The user must specify the rad
 Currently, the software only accepts axis-symmetric grids (around the pole at $`\Theta = 0`$), with an equatorial symmetry (at $`\Theta = \frac{\pi}{2}`$). Consequently, you must provide a $`\Theta`$ vector that spans from $`\Theta = 0`$ to $`\Theta = \frac{\pi}{2}`$. Also note that the grid should start at the stellar surface, in the radial direction. The program will assume the fist value of $`r`$ to be the stellar radius. 
 
 Also note that the software only accepts regular grids (not adaptive grids like quadtrees for instance). You can however sample each coordinate non-uniformly to fit your own needs, e.g logarithmically-spaced vertices for the radial direction. 
+
+_Note: The choice of units is left to the user, and  must be consistent across all inputs. For example, if you choose to specify the radial distances of the CSE grid in stellar radius (which is a good idea by the way), do not forget to express the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ in $`R_\mathrm{\star}^{-1}`$ and the $x$ and $y$ pixels coordinates in $`R_\mathrm{\star}`$._
 
 ### Optical properties of the circumstellar matter
 
