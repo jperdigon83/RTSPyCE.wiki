@@ -47,7 +47,7 @@ The first thing we need to do is to define the circumstellar grid. To simulate t
 We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The azimutal points are sample according to an $`\arccos`$ function to increase the angular resolution towards the disc midplane.
 
 ```python
-r_star = 1.
+r_star = 1.  # In solar radii
 r_in = 100.
 r_out = 1000. * r_in
 
