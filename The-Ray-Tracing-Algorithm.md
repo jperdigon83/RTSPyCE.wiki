@@ -9,4 +9,4 @@ The algorithm can essentially be divided into three mains steps:
 ![rt_fig](uploads/5553f4a6f3c4194d8d8e2cfc5bc873b2/rt_fig.png)
 **Figure 1.** _Representation of a ray intersecting the circumstellar grid._
 
-![rt_spyce_diagram](uploads/fd1fb037d3d5675e3b8997196435a690/rt_spyce_diagram.png)
+![rt_spyce_diagram](uploads/ed4902bebfa48729f737484366d64f90/rt_spyce_diagram.png)
