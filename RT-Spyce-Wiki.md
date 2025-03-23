@@ -1,3 +1,6 @@
+---
+title: RT Spyce Wiki
+---
 Welcome to the Wiki of RTSpyce !
 
 # Table of Contents
