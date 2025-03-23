@@ -1,7 +1,9 @@
 ---
 title: RT Spyce Wiki
 ---
-Welcome to the Wiki of RTSpyce !
+Welcome to **RTSpyce** (Ray Tracing Simulation in python of circumstellar environments) ! 
+
+_Note: the documentation is currently being written and does not review all the features you could use._
 
 # Where to start ?
 
