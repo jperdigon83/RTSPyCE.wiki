@@ -1,8 +1,6 @@
-# RTSpyce Documentation
-
 Welcome to the Wiki of RTSpyce !
 
-## Table of Contents
+# Table of Contents
 - [Introduction]()
 - [Quick Start tutorial]()
 - [Installation]()
