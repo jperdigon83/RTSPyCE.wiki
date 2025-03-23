@@ -3,6 +3,7 @@ title: Image Geometries
 ---
 
 
+
 Enventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. In its simplest form, integrals of a function $`f(x, y)`$ can be approximated with the following mid-point rule,
 
 ```math
@@ -30,17 +31,13 @@ There are simple geometries that can be used to fully resolve all components of 
 The `RTSpyce` requires the $`(x, \, y)`$ Cartesian coordinates. If we use a different coordinate system $`(u, \, v)`$ to sample our image plane, we then need to perform a change of variables. For For the polar geometry,
 
 ```math
-x = u \, \cos(v),
-y = u \, \sin(v),
-\Delta \mathcal{S} = u \, \Delta u \, \Delta v.
+x = u \, \cos(v), \quad y = u \, \sin(v), \quad \Delta \mathcal{S} = u \, \Delta u \, \Delta v.
 ```
 
 For the elliptic geometry, 
 
 ```math
-x = a \, \cosh(u) \, \cos(v),
-y = a \, \sinh(u) \, \sin(v),
-\Delta \mathcal{S} = a^2 \left( \sinh^2(u) \, \cos^2(v) + \cosh^2(u) \, \sin^2(v) \right) \Delta u \, \Delta v.
+x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \mathcal{S} = a^2 \left( \sinh^2(u) \, \cos^2(v) + \cosh^2(u) \, \sin^2(v) \right) \Delta u \, \Delta v.
 ```
 
 ## Quadrees 
