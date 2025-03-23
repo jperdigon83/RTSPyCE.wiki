@@ -1,6 +1,7 @@
 ---
 title: Image Geometries (important)
 ---
+
 Enventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. In its simplest form, integrals of a function $`f(x, y)`$ can be approximated with the following mid-point rule,
 
 ```math
@@ -23,7 +24,7 @@ There are simple geometries that can be used to fully resolve all components of 
 ![image_geometry](uploads/9a3043a183e6b7e6b9b181a6a24d4759/image_geometry.png)
 
 ![pixel_geometry](uploads/bb7d111cf4c76edc54b814e676cafee7/pixel_geometry.png)
-**Figure 2.**_ Examples of different geometries, (left) Cartesian, (middle) polar, (right) elliptic._ 
+**Figure 2.** _Examples of different geometries, (left) Cartesian, (middle) polar, (right) elliptic._ 
 
 The `RTSpyce` requires the $`(x, \, y)`$ Cartesian coordinates. If we use a different coordinate system $`(u, \, v)`$ to sample our image plane, we then need to perform a change of variables. For For the polar geometry,
 
