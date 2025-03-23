@@ -3,7 +3,7 @@
 ---
 
 - [The Ray Tracing Algorithm](The-Ray-Tracing-Algorithm)
-- 
+
 - [The RT Spyce Class](The-RT-Spyce-class)
 
 - [Quick Start Tutorial](Quick-Start-Tutorial)
