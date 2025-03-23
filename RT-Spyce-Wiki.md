@@ -1,6 +1,7 @@
 ---
 title: RT Spyce Wiki
 ---
+
 Welcome to **RTSpyce** (Ray Tracing Simulation in python of circumstellar environments) ! 
 
 _Note: the documentation is currently being written and does not review all the features you could use._
@@ -13,6 +14,6 @@ If you have any questions or if you need help, you can contact me by mail at jer
 
 # Table of Contents
 
-- [The RT Spyce class](The-RT-Spyce-class)
-- [Quick Start tutorial](Quick-Start-Tutorial)
+- [The RT Spyce Class](The-RT-Spyce-class)
+- [Quick Start Tutorial](Quick-Start-Tutorial)
 - [Image Geometries (important)](Image-Geometries)
