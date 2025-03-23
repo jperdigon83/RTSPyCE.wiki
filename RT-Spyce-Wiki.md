@@ -1,7 +1,6 @@
 ---
 title: RT Spyce Wiki
 ---
-
 Welcome to the Wiki of RTSpyce !
 
 # Where to start ?
