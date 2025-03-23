@@ -1,6 +1,7 @@
 ---
-title: Image Geometries
+title: Pixel Sampling
 ---
+
 
 
 
