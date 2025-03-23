@@ -2,7 +2,7 @@ Welcome to the Wiki of RTSpyce !
 
 # Table of Contents
 - [Introduction]()
-- [Quick Start tutorial](Quick-Start-Tutorial.md)
+- [Quick Start tutorial](Quick-Start-Tutorial)
 - [Installation]()
 - [Usage]()
 - [Contributing]()
