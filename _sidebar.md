@@ -1,4 +1,4 @@
-### [RTSpyce Wiki](home)
+### [RTSpyce Wiki](RTSpyce-Wiki)
 
 ---
 
