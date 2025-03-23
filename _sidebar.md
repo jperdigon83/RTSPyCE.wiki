@@ -1,7 +1,5 @@
-### Home
+### RTSpyce Wiki
 
-- [Hello World](Quick-Start-Tutorial)
+- [Quick Start Tutorial](Quick-Start-Tutorial)
 
 ---
-
-- [Sidebar](_sidebar)
