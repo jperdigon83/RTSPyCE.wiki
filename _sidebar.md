@@ -8,6 +8,6 @@
 
 - [Quick Start Tutorial](Quick-Start-Tutorial)
 
-- [Image Geometries (important)](Image-Geometries)
+- [Pixel Sampling (important)](Pixel-Sampling)
 
 ---
