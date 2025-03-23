@@ -3,6 +3,7 @@ title: Image Geometries
 ---
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. In its simplest form, the integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can be approximated with the following mid-point rule,
 
 ```math
@@ -40,10 +41,11 @@ The $`\Delta \mathcal{S}`$ is also required for the estimation of the integral, 
 ![pixel_geometry](uploads/bb7d111cf4c76edc54b814e676cafee7/pixel_geometry.png)
 **Figure 2.** _Pixel geometry in Cartesian (left), Polar (Middle) and Elliptic (Right) sampling._
 
-## Quadrees 
+### Example 
+
+We are going to make polar images of the simple disc model from the **Quick start tutorial**.
+
+## Quadrees (Adaptive pixel sampling)
 
 _(To be implemented)_
 
-## Tutorial
-
-We are going to make polar images of the simple disc model from the **Quick start tutorial**.
