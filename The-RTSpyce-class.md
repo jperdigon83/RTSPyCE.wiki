@@ -1,4 +1,4 @@
-The software in incapsulated in the `RTSpyce` that can be simply called as follows:
+The software in encapsulated in the `RTSpyce` that can be simply called as follows:
 
 ```python
 foo = RTSpyce(r, theta)
@@ -24,15 +24,15 @@ You can however call directly a master method that would directly sequentially p
 intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
 ```
 
-The following table summarises the differents inputs/ouputs (I/O) for the class:
+The following table summarises the different inputs/outputs (I/O) for the class:
 
 | I/O | Description | Symbol | Data type (shape)
 | ----------- | ----------- | ----------- | ----------- |
 | I | x coordinate of the pixels | $`x`$ | 1D-ndarray ($`n`$)
 | I | y coordinate of the pixels | $`y`$ | 1D-ndarray ($`n`$)
-| I | radial coordinates of the vertices of the CS grid | $`r`$ | 1D-ndarray ($`n_r`$)
-| I | azimutal coordinates of the vertices of the CS grid | $`\Theta`$ | 1D-ndarray ($`n_\Theta`$)
-| I | extinction coefficient at the vertices of the CS grid | $`\kappa_\nu^\mathrm{ext}`$ | 3D-ndarray ($`n_\nu, \, n_r \, n_\Theta`$)
+| I | radial coordinate of the vertices of the CS grid | $`r`$ | 1D-ndarray ($`n_r`$)
+| I | co-latitude coordinate of the vertices of the CS grid | $`\Theta`$ | 1D-ndarray ($`n_\Theta`$)
+| I | extinction coefficient at the vertices of the CS grid | $`\kappa_\nu^\mathrm{ext}`$ | 3D-ndarray ($`n_\nu, \, n_r, \, n_\Theta`$)
 | I | source function at the vertices of the CS grid | $`S_\nu`$ | 3D-ndarray ($`n_\nu, \, n_r, \, n_\Theta`$)
 | I | image plane inclination (deg) | $`i`$ | float
 | I | stellar emerging intensity | $`I_{\nu, \, \mathrm{\star}}`$ | 1D-ndarray ($`n_\nu`$)
@@ -42,11 +42,11 @@ The following table summarises the differents inputs/ouputs (I/O) for the class:
 
 ### The circumstellar (CS) grid 
 
-The CS grid uses the spherical coordinates system. The user must specify the radius $`r`$ and the azimutal angle $`\Theta`$ of each vertices of the grid (see Fig. 1). 
+The CS grid uses the spherical coordinates system. The user must specify the radius $`r`$ and the co-latitude angle $`\Theta`$ of each vertices of the grid (see **Figure 1**). 
 
 Currently, the software only accepts axis-symmetric grids (around the pole at $`\Theta = 0`$), with an equatorial symmetry (at $`\Theta = \frac{\pi}{2}`$). Consequently, you must provide a $`\Theta`$ vector that spans from $`\Theta = 0`$ to $`\Theta = \frac{\pi}{2}`$. Also note that the grid should start at the stellar surface, in the radial direction. The program will assume the fist value of $`r`$ to be the stellar radius. 
 
-Also note that the software only accepts regular grids (not adaptive grids like quadrees for instance). You can however sample each coordinate non-uniformly to fit your own needs, e.g logarithmically-spaced vertices for the radial direction. 
+Also note that the software only accepts regular grids (not adaptive grids like quadtrees for instance). You can however sample each coordinate non-uniformly to fit your own needs, e.g logarithmically-spaced vertices for the radial direction. 
 
 ### Optical properties of the circumstellar matter
 
