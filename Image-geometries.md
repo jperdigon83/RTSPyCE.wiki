@@ -1,6 +1,7 @@
 ---
-title: Image Geometries (important)
+title: Image Geometries
 ---
+
 
 Enventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. In its simplest form, integrals of a function $`f(x, y)`$ can be approximated with the following mid-point rule,
 
