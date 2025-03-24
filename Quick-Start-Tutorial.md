@@ -155,7 +155,7 @@ We now have all the ingredients. The `RTSpyce` class is initialised with the arr
 foo = RTSpyce(r, theta)
 
 intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
-intensity_map = intensity_map.reshape(nnu, int(0.5*n), n)
+intensity_map = intensity_map.reshape(nnu, n_half, n)
 intensity_map = np.concatenate((intensity_map[:, ::-1, :], intensity_map), axis=1)
 ```
 
