@@ -8,6 +8,7 @@ title: RT Spyce Wiki
 
 
 
+
 Welcome to **RT Spyce** (Ray Tracing Simulation in python of circumstellar environments) ! 
 
 _Note: the documentation is currently being written and does not review all the features you could use._
@@ -18,7 +19,7 @@ This Wiki contains all the information you need to start writing your own models
 
 The `examples` directory contains more elaborate models that you can use and modify to fit your own needs. 
 
-If you have any questions or if you need help, you can contact me by mail at jeremy.perdigon@oca.eu
+If you have questions or if you need help, you can contact me by mail at jeremy.perdigon@oca.eu
 
 # Table of Contents
 
