@@ -31,7 +31,11 @@ We can relate $`\kappa_{\nu, \mathrm{in}}^\mathrm{ext}`$ to $`\tau_\nu`$, the op
 ```
 
 ```math
-\kappa_{\nu, \mathrm{in}}^\mathrm{ext} = \frac{\tau_\nu \left(\beta + 1 \right)}{r_\mathrm{in} \left( \left( \frac{r_\mathrm{out}}{r_\mathrm{in}} \right)^{\beta + 1} - 1 \right)}, \quad \beta \neq -1.
+\kappa_{\nu, \mathrm{in}}^\mathrm{ext} = 
+\begin{cases}
+\frac{\tau_\nu}{r_\mathrm{in} \, \ln{\left(\frac{r_\mathrm{out}}{r_\mathrm{in}}\right)}}, & \text{if } \beta = -1, \\
+\frac{\tau_\nu \left(\beta + 1 \right)}{r_\mathrm{in} \left( \left( \frac{r_\mathrm{out}}{r_\mathrm{in}} \right)^{\beta + 1} - 1 \right)}, & \text{else.}
+\end{cases}
 ````
 
 For the disc scale height, we also use a power law,
