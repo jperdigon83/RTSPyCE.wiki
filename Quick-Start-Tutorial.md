@@ -1,4 +1,4 @@
-_Note: This example is a tutorial about what can be achieved with the software. You can learn about more elaborate models in the `examples` directory._
+_Note: This example is a tutorial about what can be achieved with the software. You can learn about more elaborate models in the `examples` directory. It also contains the following tutorial._
 
 ## A simple disc model
 
