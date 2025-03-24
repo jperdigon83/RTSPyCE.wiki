@@ -170,7 +170,7 @@ cmap = "afmhot"
 
 for k in range(nnu):
 
-    ax[k].set_title(r"$\tau = {tau:.0e}, \lambda = {wave:.0e} \, \mu m$".format(wave=wave[k], tau=tau[k]))
+    ax[k].set_title(r"$\tau = {tau:.0e}, \, \lambda = {wave:.0e} \, \mu m$".format(wave=wave[k], tau=tau[k]))
 		
     ax[k].imshow(intensity_map[k].T, origin="lower", extent=extent, cmap=cmap)
 
