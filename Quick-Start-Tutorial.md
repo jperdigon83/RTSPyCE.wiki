@@ -42,7 +42,7 @@ from planck import planck_function_freq
 import constants as ct
 ```
 	
-The first thing we need to do is to define the circumstellar grid. To simulate the inner disc cavity between $`R_\mathrm{\star}`$ and $`r_\mathrm{in}`$, we use two radial points at $`r = R_\mathrm{\star}`$ and $`r = r_\mathrm{in} - \Delta r`$. Note that the analytical discontinuity is approximated by a linear variation of  between $`r = r_\mathrm{in} - \Delta r`$ and $`r = r_\mathrm{in}`$. 
+The first thing we need to do is to define the circumstellar grid. To simulate the inner disc cavity between $`R_\mathrm{\star}`$ and $`r_\mathrm{in}`$, we use two radial points at $`r = R_\mathrm{\star}`$ and $`r = r_\mathrm{in} - \Delta r`$. Note that the analytical discontinuity in density is approximated by a linear variation between $`r = r_\mathrm{in} - \Delta r`$ and $`r = r_\mathrm{in}`$. 
 
 We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The azimutal points are sample according to an $`\arccos`$ function to increase the angular resolution towards the disc midplane.
 
@@ -60,7 +60,7 @@ r = np.concatenate((r_cavity, r_disc))
 theta = np.arccos(np.linspace(1., 0., ntheta))
 ```	
 
-We can then define the temperature and the source function. We also define the vector containing the frequencies at which we want to evaluate the intensity map.
+We define the temperature and the source function. We also define the vector containing the frequencies at which we want to evaluate the intensity map.
 
 ```python
 nnu = 4
@@ -123,7 +123,7 @@ L = 3 * r_in
 dx = L/n
 incl = 60.  # in degrees
     
-x = np.linspace(0., 0.5*(L-dx), n_half)  # We only consider x > 0
+x = np.linspace(0.5*dx, 0.5*(L-dx), n_half)  # We only consider x > 0
 y = np.linspace(-0.5*(L-dx), 0.5*(L-dx), n)
 x, y = np.meshgrid(x, y, indexing="ij")
 x = np.ravel(x)
