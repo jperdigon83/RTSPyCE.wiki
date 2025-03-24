@@ -13,5 +13,5 @@ In this page, we give some details on the ray tracing algorithm that is being us
 
 These four steps, with their dependencies are summarised in the diagram displayed in **Figure 2**.
 
-![rt_spyce_diagram](uploads/ed4902bebfa48729f737484366d64f90/rt_spyce_diagram.png)
+![rt_spyce_diagram](uploads/4dcf1b6d2447f864d5eb3687363f2738/rt_spyce_diagram.png)
 **Figure 2.** _Schematic representation of the ray tracing algorithm. The top boxes correspond to the inputs of the algorithm while the bottom box display the main output. The parenthesis indicates the shape of each variable container, with $`n`$, the number of pixels, $`n_\nu`$, the number of frequencies and $`n_I`$ the number of intersections._
