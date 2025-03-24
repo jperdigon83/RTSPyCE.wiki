@@ -16,6 +16,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -42,7 +43,7 @@ x = u \, \cos(v), \quad y = u \, \sin(v), \quad \Delta \mathcal{S} = u \, \Delta
 For the elliptic geometry (right panel of **Figure 2**), 
 
 ```math
-x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \mathcal{S} = a^2 \left( \sinh^2(u) \, \cos^2(v) + \cosh^2(u) \, \sin^2(v) \right) \Delta u \, \Delta v.
+x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \mathcal{S} = a^2 \left( \sinh^2(u) + \sin^2(v) \right) \Delta u \, \Delta v.
 ```
 
 ![pixel_geometry](uploads/af5f29a4978e9e88e29380061bd65d11/pixel_geometry.png)
