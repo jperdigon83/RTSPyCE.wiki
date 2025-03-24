@@ -110,7 +110,7 @@ H_in = 5.  # in solar radii
 	
 if beta != -1.:
 
-    pow_K = pow_n + 1.
+    pow_K = beta + 1.
     K_in = pow_K * tau / (r_in * ((r_out/r_in)**pow_K - 1.))
 		
 else:
@@ -120,7 +120,7 @@ else:
 H = H_in * (R/r_in)**gamma
 	
 Kext = np.empty_like(S)
-Kext[:, :, 1:] = K_in[:, None, None] * (R[None, :, 1:]/r_in)**pow_n * np.exp(-0.5 * (z[None, :, 1:]/H[None, :, 1:])**2)
+Kext[:, :, 1:] = K_in[:, None, None] * (R[None, :, 1:]/r_in)**beta * np.exp(-0.5 * (z[None, :, 1:]/H[None, :, 1:])**2)
 Kext[:, :, 0] = Kext[:, :, 1]  # For the polar axis
 Kext[:, :2, :] = 0.  # For the inner cavity
 ```
