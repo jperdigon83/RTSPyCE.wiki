@@ -2,27 +2,37 @@ _Note: This example is a tutorial about what can be achieved with the software. 
 
 ## A simple disc model
 
-We will compute the intensity map of a circumstellar disc, extending from the radius $`r_\mathrm{in} > R_\mathrm{\star}`$ to the radius $`r_\mathrm{out}`$. We assume that the disc emits as a black-body with a power law temperature, 
+We will compute the intensity map of a circumstellar disc, extending from the radius $`r_\mathrm{in} > R_\mathrm{\star}`$ to the radius $`r_\mathrm{out}`$. We assume that the disc emits as a blackbody at temperature  $`T`$,
 
 ```math
-S_\nu = B_\nu(T),
+S_\nu = B_\nu(T).
 ```
+
+We also assume the temperature to follow a power law dependence,
 
 ```math
 T = T_\mathrm{in} \, \left(\frac{R}{r_\mathrm{in}}\right)^\alpha,
 ```
 
-where $`R`$ is the distance from the polar axis and $`T_\mathrm{in}`$ is the temperature at the base of the disc. For the extinction law, we will use the same form as for the standard density law for discs that are hydrostatically supported  in the $`z`$ direction,
+where $`R`$ is the distance from the polar axis and $`T_\mathrm{in}`$ is the temperature at the base of the disc. 
+
+For extinction, we will use the same form as for the density of discs that are hydrostatically supported in the vertical direction,
 
 ```math
 \kappa_\nu^\mathrm{ext} = \kappa_{\nu, \mathrm{in}}^\mathrm{ext} \left(\frac{R}{r_\mathrm{in}}\right)^\beta \exp{\left(-\frac{1}{2} \left(\frac{z}{H}\right)^2\right)},
 ```
 
-with $`H`$ and $`\kappa_{\nu, \mathrm{in}}^\mathrm{ext}`$, the disc scale height and the extinction coefficient at the base of the disc, respectively. We can relate $`\kappa_{\nu, \mathrm{in}}^\mathrm{ext}`$ to $`\tau_\nu`$, the optical depth integrated in the disc midplane,
+with $`H`$ and $`\kappa_{\nu, \mathrm{in}}^\mathrm{ext}`$, the disc scale height and the extinction coefficient at the base of the disc, respectively. 
+
+We can relate $`\kappa_{\nu, \mathrm{in}}^\mathrm{ext}`$ to $`\tau_\nu`$, the optical depth integrated in the disc midplane,
 
 ```math
-\tau_\nu = \int \limits_{r_\mathrm{in}}^{r_\mathrm{out}} \kappa_\nu^\mathrm{ext}\left(R, \, z=0\right) \, dR \quad \rightarrow \quad  \kappa_{\nu, \mathrm{in}}^\mathrm{ext} = \frac{\tau_\nu \left(\beta + 1 \right)}{r_\mathrm{in} \left( \left( \frac{r_\mathrm{out}}{r_\mathrm{in}} \right)^{\beta + 1} - 1 \right)}, \quad \beta \neq -1.
+\tau_\nu = \int \limits_{r_\mathrm{in}}^{r_\mathrm{out}} \kappa_\nu^\mathrm{ext}\left(R, \, z=0\right) \, dR,
 ```
+
+```math
+\kappa_{\nu, \mathrm{in}}^\mathrm{ext} = \frac{\tau_\nu \left(\beta + 1 \right)}{r_\mathrm{in} \left( \left( \frac{r_\mathrm{out}}{r_\mathrm{in}} \right)^{\beta + 1} - 1 \right)}, \quad \beta \neq -1.
+````
 
 For the disc scale height, we also use a power law,
 
