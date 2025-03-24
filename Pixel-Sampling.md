@@ -7,6 +7,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -41,9 +42,9 @@ x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \
 
 ### Example 
 
-We are going to make polar images of the simple disc model from the [Quick start tutorial](Quick-Start-Tutorial).
+We are going to make polar images of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial).
 
-## Quadrees (Adaptive pixel sampling)
+## Quadtrees (Adaptive pixel sampling)
 
 _(To be implemented)_
 
