@@ -10,6 +10,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -66,7 +67,7 @@ cartesian_map = cartesian_map.reshape(nnu, n_half, n)
 cartesian_map = np.concatenate((cartesian_map[:, ::-1, :], cartesian_map), axis=1)
 ```
 
-We then compute a polar image, with a similar field of view (we set the maximal polar radius $`u_\mathrm{max} = 5 \, r_\mathrm{in}`$). We sample the radial coordinate $`u`$ in a non-uniform way, to resolve all the structures that are present in our image: we first use one radial pixel of size $\Delta u = R_\marhtm{\star}$ to sample our central star. Then we sample ... ** to be continued **
+We then compute a polar image, with a similar field of view (we set the maximal polar radius $`u_\mathrm{max} = 5 \, r_\mathrm{in}`$). We sample the radial coordinate $`u`$ in a non-uniform way, to resolve all the structures that are present in our image: we use one pixel of size $\Delta u = R_\mathtm{\star}$ to sample our central star. Then we sample logarithmically the radial edges of the pixels to resolve both the inner cavity and the disc. We arbitrarily choose to split evenly the number of points between the disc and the star plus the inner cavity. We sample uniformly the angular coordinate $v$, and make use of the mirror symmetry again to only compute half of the image.
 
 ```python
 n = 128
@@ -74,16 +75,16 @@ L = 5*r_in
 n_half = int(n/2)
 
 u_w_1 = np.linspace(0, r_star, 2, endpoint=False)
-u_w_2 = np.logspace(mt.log10(r_star), mt.log10(r_in), n_half-1, endpoint=False)
-u_w_3 = np.logspace(mt.log10(r_in), mt.log10(L), n_half)
+u_w_2 = np.logspace(mt.log10(r_star), mt.log10(r_in), n_half-2, endpoint=False)
+u_w_3 = np.logspace(mt.log10(r_in), mt.log10(L), n_half+1)
 u_w = np.concatenate((u_w_1, u_w_2, u_w_3))
 u = 0.5 * (u_w[1:] + u_w[:-1])
 
-v_w = np.linspace(0, mt.pi, n_half+1) # We only consider x > 0 <=> 0 <= theta <= pi/2
+v_w = np.linspace(-0.5*mt.pi, 0.5*mt.pi, n_half+1) # We only consider x > 0
 v = 0.5 * (v_w[1:] + v_w[:-1])
     
-x = u[:, None] * np.sin(v[None, :])
-y = u[:, None] * np.cos(v[None, :])
+x = u[:, None] * np.cos(v[None, :])
+y = u[:, None] * np.sin(v[None, :])
     
 x = np.ravel(x)
 y = np.ravel(y)
