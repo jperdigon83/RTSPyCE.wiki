@@ -6,7 +6,9 @@ We will compute the intensity map of a circumstellar disc, extending from the ra
 
 ```math
 S_\nu = B_\nu(T),
+```
 
+```math
 T = T_\mathrm{in} \, \left(\frac{R}{r_\mathrm{in}}\right)^\alpha,
 ```
 
