@@ -9,6 +9,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -43,7 +44,54 @@ x = a \, \cosh(u) \, \cos(v), \quad y = a \, \sinh(u) \, \sin(v), \quad \Delta \
 
 ### Example 
 
-We are going to make polar images of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial).
+We are going to make polar images of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial). Once the `RTSpyce` class has been initialised, we can create images with different geometries. 
+We first compute an inclined $`(n, n)`$ cartesian image, with a field of view $`L = 10 \, r_\mathrm{in}`$:
+
+```python
+n = 128
+n_half = int(0.5*n)
+
+L = 10*r_in
+dx = L/n
+incl = 60.  # in degrees
+    
+x = np.linspace(0.5*dx, 0.5*(L-dx), n_half)  # We only consider x > 0
+y = np.linspace(-0.5*(L-dx), 0.5*(L-dx), n)
+x, y = np.meshgrid(x, y, indexing="ij")
+x = np.ravel(x)
+y = np.ravel(y)
+
+cartesian_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
+cartesian_map = cartesian_map.reshape(nnu, n_half, n)
+cartesian_map = np.concatenate((cartesian_map[:, ::-1, :], cartesian_map), axis=1)
+```
+
+We then compute a polar image, with a similar field of view (we set the maximal polar radius $`u_\mathrm{max} = 5 \, r_\mathrm{in}`$). We sample the radial coordinate $`u`$ in a non-uniform way, to resolve all the structures that are present in our image: we first use one radial pixel of size $\Delta u = R_\marhtm{\star}$ to sample our central star. Then we sample ... ** to be continued **
+
+```python
+n = 128
+L = 5*r_in
+n_half = int(n/2)
+
+u_w_1 = np.linspace(0, r_star, 2, endpoint=False)
+u_w_2 = np.logspace(mt.log10(r_star), mt.log10(r_in), n_half-1, endpoint=False)
+u_w_3 = np.logspace(mt.log10(r_in), mt.log10(L), n_half)
+u_w = np.concatenate((u_w_1, u_w_2, u_w_3))
+u = 0.5 * (u_w[1:] + u_w[:-1])
+
+v_w = np.linspace(0, mt.pi, n_half+1) # We only consider x > 0 <=> 0 <= theta <= pi/2
+v = 0.5 * (v_w[1:] + v_w[:-1])
+    
+x = u[:, None] * np.sin(v[None, :])
+y = u[:, None] * np.cos(v[None, :])
+    
+x = np.ravel(x)
+y = np.ravel(y)
+    
+polar_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
+polar_map = polar_map.reshape(nnu, n, n_half)
+polar_map = np.concatenate((polar_map, polar_map[:, :, ::-1]), axis=2)
+```
 
 ## Quadtrees (Adaptive pixel sampling)
 
