@@ -5,7 +5,9 @@ _This example is a demo about what can be achieved with the software. You can le
 We will compute the intensity map of a circumstellar disc, extending from the radius $`r_\mathrm{in} > R_\mathrm{\star}`$ to the radius $`r_\mathrm{out}`$ and emitting as a black-body with a power law temperature, 
 
 ```math
-T = T_\mathrm{in} \, \left(\frac{R}{r_\mathrm{in}}\right)^\alpha, \quad S_\nu = B_\nu(T)
+S_\nu = B_\nu(T),
+
+T = T_\mathrm{in} \, \left(\frac{R}{r_\mathrm{in}}\right)^\alpha,
 ```
 
 where $`R`$ is the distance from the polar axis and $`T_\mathrm{in}`$ is the temperature at the base of the disc. For the extinction law, we will use the same form as for the standard density law for discs that are hydrostatically supported,  in the $`z`$ direction,
