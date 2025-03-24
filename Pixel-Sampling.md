@@ -15,6 +15,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -98,8 +99,27 @@ polar_map = polar_map.reshape(nnu, n, n_half)
 polar_map = np.concatenate((polar_map, polar_map[:, :, ::-1]), axis=2)
 ```
 
+```python
+u_out = mt.acosh(L/r_in)
+u_w = np.linspace(0., u_out, n+1)
+u = 0.5 * (u_w[1:] + u_w[:-1])
+    
+v_w = np.linspace(-0.5*mt.pi, 0.5*mt.pi, n_half+1) # We only consider x > 0
+v = 0.5 * (v_w[1:] + v_w[:-1])
+
+x = r_in * np.cosh(u[:, None]) * np.cos(v[None, :])
+y = r_in * np.sinh(u[:, None]) * np.sin(v[None, :])
+    
+x = np.ravel(x)
+y = np.ravel(y)
+
+elliptic_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
+elliptic_map = elliptic_map.reshape(nnu, n, n_half)
+elliptic_map = np.concatenate((elliptic_map, elliptic_map[:, :, ::-1]), axis=2)
+```
+
 ![pixel_sampling](uploads/2b875d01c24d353a71c4cff0abf76bd0/pixel_sampling.png)
-**Figure 3.**_Intensity maps of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial), using the cartesian, polar and elliptic pixel samplings._
+**Figure 3.** _Intensity maps of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial), using the cartesian, polar and elliptic pixel samplings._
 
 ## Quadtrees (Adaptive pixel sampling)
 
