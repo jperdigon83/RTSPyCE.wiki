@@ -1,8 +1,8 @@
-_This example is a demo about what can be achieved with the software. You can learn about more elaborate models in the `examples` directory._
+_Note: This example is a tutorial about what can be achieved with the software. You can learn about more elaborate models in the `examples` directory._
 
 ## A simple disc model
 
-We will compute the intensity map of a circumstellar disc, extending from the radius $`r_\mathrm{in} > R_\mathrm{\star}`$ to the radius $`r_\mathrm{out}`$ and emitting as a black-body with a power law temperature, 
+We will compute the intensity map of a circumstellar disc, extending from the radius $`r_\mathrm{in} > R_\mathrm{\star}`$ to the radius $`r_\mathrm{out}`$. We assume that the disc emits as a black-body with a power law temperature, 
 
 ```math
 S_\nu = B_\nu(T),
@@ -12,7 +12,7 @@ S_\nu = B_\nu(T),
 T = T_\mathrm{in} \, \left(\frac{R}{r_\mathrm{in}}\right)^\alpha,
 ```
 
-where $`R`$ is the distance from the polar axis and $`T_\mathrm{in}`$ is the temperature at the base of the disc. For the extinction law, we will use the same form as for the standard density law for discs that are hydrostatically supported,  in the $`z`$ direction,
+where $`R`$ is the distance from the polar axis and $`T_\mathrm{in}`$ is the temperature at the base of the disc. For the extinction law, we will use the same form as for the standard density law for discs that are hydrostatically supported  in the $`z`$ direction,
 
 ```math
 \kappa_\nu^\mathrm{ext} = \kappa_{\nu, \mathrm{in}}^\mathrm{ext} \left(\frac{R}{r_\mathrm{in}}\right)^\beta \exp{\left(-\frac{1}{2} \left(\frac{z}{H}\right)^2\right)},
@@ -45,10 +45,10 @@ from rtspyce import RTSpyce
 from planck import planck_function_freq
 import constants as ct
 ```
-	
+
 The first thing we need to do is to define the circumstellar grid. To simulate the inner disc cavity between $`R_\mathrm{\star}`$ and $`r_\mathrm{in}`$, we use two radial points at $`r = R_\mathrm{\star}`$ and $`r = r_\mathrm{in} - \Delta r`$. Note that the analytical discontinuity in density is approximated by a linear variation between $`r = r_\mathrm{in} - \Delta r`$ and $`r = r_\mathrm{in}`$. 
 
-We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The azimutal points are sample according to an $`\arccos`$ function to increase the angular resolution towards the disc midplane.
+We then logarithmically sample the radial points after $`r_\mathrm{in}`$. The co-latitude grid points are sampled according to an $`\arccos`$ function, in order to increase the angular resolution near the disc midplane.
 
 ```python
 r_star = 1.  # In solar radii
