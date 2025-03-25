@@ -19,6 +19,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -127,7 +128,7 @@ We plot the three images, at $`\lambda = 10 \, \mathrm{\mu m}`$ (**Figure 3**),
 
 ```python
 fig, ax = plt.subplots(1, 3, figsize=(15., 5.), layout="constrained")
-
+    
 fontsize = 20
 cmap = "afmhot"
 origin = "lower"
@@ -139,17 +140,25 @@ fig.suptitle(r"$\lambda = {wave:.0e} \, m, \, \tau = {tau:.0e}$".format(wave=wav
     
 ax[0].set_title(r"$\text{Cartesian}$", fontsize=fontsize)	
 im1 = ax[0].imshow(cartesian_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
-     
+ax[0].set_xlabel(r"$x$", fontsize=fontsize)
+ax[0].set_ylabel(r"$y$", fontsize=fontsize)
+
 ax[1].set_title(r"$\text{Polar}$", fontsize=fontsize)	
-im2 = ax[1].imshow(polar_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+ax[1].imshow(polar_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+ax[1].set_xlabel(r"$u$", fontsize=fontsize)
+ax[1].set_ylabel(r"$v$", fontsize=fontsize)
 
 ax[2].set_title(r"$\text{Elliptic}$", fontsize=fontsize)	
-im3 = ax[2].imshow(elliptic_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+ax[2].imshow(elliptic_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+ax[2].set_xlabel(r"$u$", fontsize=fontsize)
+ax[2].set_ylabel(r"$v$", fontsize=fontsize)
 
 fig.colorbar(im1, ax=ax, orientation='vertical', fraction=0.05, pad=0.02)
+
+plt.show()
 ```
 
-![pixel_sampling](uploads/2b875d01c24d353a71c4cff0abf76bd0/pixel_sampling.png)
+![pixel_sampling](uploads/b14e82da1a2bf4dbf862e5123987d41a/pixel_sampling.png)
 **Figure 3.** _Intensity maps of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial), using the cartesian, polar and elliptic pixel samplings._
 
 The star is not present in both the cartesian and the elliptic images. For the polar geometry the star is fully resolved, as expected. The elliptic geometry resolves very well the inner rim of the disc.
