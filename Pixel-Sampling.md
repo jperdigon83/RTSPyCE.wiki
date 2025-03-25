@@ -17,6 +17,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -100,6 +101,8 @@ polar_map = polar_map.reshape(nnu, n, n_half)
 polar_map = np.concatenate((polar_map, polar_map[:, :, ::-1]), axis=2)
 ```
 
+For the elliptic sampling, we set the focal point $`a`$ to $r_in$. We sample the $`u`$ coordinate linearly to a value $`u_\mathrm{out}`$ that corresponds to the largest ellipse that can be fit in the field of view $`L`$
+
 ```python
 u_out = mt.acosh(L/r_in)
 u_w = np.linspace(0., u_out, n+1)
@@ -117,6 +120,32 @@ y = np.ravel(y)
 elliptic_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
 elliptic_map = elliptic_map.reshape(nnu, n, n_half)
 elliptic_map = np.concatenate((elliptic_map, elliptic_map[:, :, ::-1]), axis=2)
+```
+
+We plot the three images, at $`\lambda = 10 \, \mathrm{\mu m}`$,
+
+```python
+fig, ax = plt.subplots(1, 3, figsize=(15., 5.), layout="constrained")
+
+fontsize = 20
+cmap = "afmhot"
+origin = "lower"
+aspect = "equal"
+vmin = 1e-30
+vmax = 1e-8
+    
+fig.suptitle(r"$\lambda = {wave:.0e} \, m, \, \tau = {tau:.0e}$".format(wave=wave[1], tau=tau[1]), fontsize=fontsize)
+    
+ax[0].set_title(r"$\text{Cartesian}$", fontsize=fontsize)	
+im1 = ax[0].imshow(cartesian_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+     
+ax[1].set_title(r"$\text{Polar}$", fontsize=fontsize)	
+im2 = ax[1].imshow(polar_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+
+ax[2].set_title(r"$\text{Elliptic}$", fontsize=fontsize)	
+im3 = ax[2].imshow(elliptic_map[1].T, origin=origin, cmap=cmap, norm=LogNorm(vmin=vmin, vmax=vmax, clip=True), aspect=aspect)
+
+fig.colorbar(im1, ax=ax, orientation='vertical', fraction=0.05, pad=0.02)
 ```
 
 ![pixel_sampling](uploads/2b875d01c24d353a71c4cff0abf76bd0/pixel_sampling.png)
