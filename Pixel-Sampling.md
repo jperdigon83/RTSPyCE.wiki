@@ -18,6 +18,7 @@ title: Pixel Sampling
 
 
 
+
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
@@ -122,7 +123,7 @@ elliptic_map = elliptic_map.reshape(nnu, n, n_half)
 elliptic_map = np.concatenate((elliptic_map, elliptic_map[:, :, ::-1]), axis=2)
 ```
 
-We plot the three images, at $`\lambda = 10 \, \mathrm{\mu m}`$,
+We plot the three images, at $`\lambda = 10 \, \mathrm{\mu m}`$ (**Figure 3**),
 
 ```python
 fig, ax = plt.subplots(1, 3, figsize=(15., 5.), layout="constrained")
@@ -150,6 +151,8 @@ fig.colorbar(im1, ax=ax, orientation='vertical', fraction=0.05, pad=0.02)
 
 ![pixel_sampling](uploads/2b875d01c24d353a71c4cff0abf76bd0/pixel_sampling.png)
 **Figure 3.** _Intensity maps of the simple disc model from the [Quick Start Tutorial](Quick-Start-Tutorial), using the cartesian, polar and elliptic pixel samplings._
+
+The star is not present in both the cartesian and the elliptic images. For the polar geometry the star is fully resolved, as expected. The elliptic geometry resolves very well the inner rim of the disc.
 
 ## Quadtrees (Adaptive pixel sampling)
 
