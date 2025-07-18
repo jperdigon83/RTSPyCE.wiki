@@ -4,7 +4,7 @@
 
 - [The Ray Tracing Algorithm](The-Ray-Tracing-Algorithm)
 
-- [The RT Spyce Class](The-RT-Spyce-class)
+- [The RTSPyCE class](The-RT-Spyce-class)
 
 - [Installation](Installation)
 
