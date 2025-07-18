@@ -3,6 +3,7 @@ title: The RT Spyce class
 ---
 
 
+
 The software in encapsulated in the `RTSpyce` that can be simply called as follows:
 
 ```python
@@ -23,7 +24,7 @@ dtau_s, tau_s = foo.tau_along_rays(s, Kext_s)
 intensity_map = foo.integration_along_rays(dtau_s, tau_s, S_s, Kext_s, idx_star, I_star)
 ```
 
-If you are not interested however in this level of control, you can instead directly call the following master method, that would directly sequentially perform all these tasks for you:
+If you are not interested however in this level of control, you can instead directly call the following master method, that will directly sequentially perform all these tasks for you:
 
 ```python
 intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
