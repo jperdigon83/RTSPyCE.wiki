@@ -1,4 +1,4 @@
-### [RT Spyce Wiki](RT-Spyce-Wiki)
+### [RT Spyce Wiki](home)
 
 ---
 
