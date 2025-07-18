@@ -1,6 +1,7 @@
 ---
-title: The RT Spyce class
+title: The RTSPyCE class
 ---
+
 
 
 
