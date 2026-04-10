@@ -1,6 +1,3 @@
-![logo](uploads/54f964bcb3f3b415a7eab263a2682a14/logo.jpg)
-_Logo made by Evaelle Clerson._
-
 Welcome to **RTSPyCE** (Ray Tracing Simulation in python of circumstellar environments) ! 
 
 _Note: the documentation is currently being written and does not review all the features you could use._
