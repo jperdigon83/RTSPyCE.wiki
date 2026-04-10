@@ -11,7 +11,7 @@ This Wiki contains all the information you need to start writing your own models
 
 The `examples` directory contains more elaborate models that you can use and modify to fit your own needs. 
 
-If you have questions or if you need help, you can contact me by mail at jeremy.perdigon@oca.eu
+If you have questions or if you need help, you can contact me by mail at jeremy.perdigon@mailo.com
 
 # Table of Contents
 
