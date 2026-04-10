@@ -1,8 +1,3 @@
----
-title: RTSPyCE Wiki
----
-
-
 ![logo](uploads/54f964bcb3f3b415a7eab263a2682a14/logo.jpg)
 _Logo made by Evaelle Clerson._
 
