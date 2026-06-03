@@ -149,7 +149,7 @@ x = np.ravel(x)
 y = np.ravel(y)
 ```
 	
-We now have all the ingredients. The `RTSpyce` class is initialised with the arrays `r` and `theta` that contain the grid vertices. We can then call the `intensity_map` method to compute and retreive the intensity distribution inside each pixel. We then reshape it in the form of an image $(n_\nu, \, n/2, \, n)$. Finally we copy and concatenate the distribution to obtain the full image of shape $(n_\nu, \, n, \, n)$,
+We now have all the ingredients. The `RTSPyCE` class is initialised with the arrays `r` and `theta` that contain the grid vertices. We can then call the `intensity_map` method to compute and retreive the intensity distribution inside each pixel. We then reshape it in the form of an image $(n_\nu, \, n/2, \, n)$. Finally we copy and concatenate the distribution to obtain the full image of shape $(n_\nu, \, n, \, n)$,
 
 ```python
 foo = RTSPyCE(r, theta)
