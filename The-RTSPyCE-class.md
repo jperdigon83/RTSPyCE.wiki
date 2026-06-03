@@ -6,7 +6,7 @@ foo = RTSPyCE(r, theta)
 
 Here `foo` is an instance of the `RTSPyCE` class. The instance is initialised with the circumstellar (CS) grid.
 
-The class contains several methods that allow you to independently perform each step of the [ray tracing algorithm](The-Ray-Tracing-Algorithm). This allows you to have more control on what to update when modelling an object:
+The class contains several methods that allow you to independently perform each step of the [ray tracing algorithm](The-Ray-Tracing-Algorithm). This allows you to have more control on what to update when computing the image of an object:
 
 ```python
 s, r_s, theta_s, idx_star = foo.intersections_with_grid(x, y, incl)
@@ -18,13 +18,13 @@ dtau_s, tau_s = foo.tau_along_rays(s, Kext_s)
 intensity_map = foo.integration_along_rays(dtau_s, tau_s, S_s, Kext_s, idx_star, I_star)
 ```
 
-If you are not interested however in this level of control, you can instead directly call the following master method, that will directly sequentially perform all these tasks for you:
+If you are not interested however in this level of control, you can instead directly call the following master method, that will directly sequentially perform all of these tasks for you:
 
 ```python
 intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
 ```
 
-The following table summarises the different inputs/outputs (I/O) for the class:
+The following table summarises the different inputs/outputs (I/O) of the class:
 
 | I/O | Description | Symbol | Data type (shape)
 | ----------- | ----------- | ----------- | ----------- |
@@ -42,25 +42,25 @@ The following table summarises the different inputs/outputs (I/O) for the class:
 
 ### The circumstellar grid 
 
-- The CS grid uses the spherical coordinates system. The user must specify the radius $`r`$ and the co-latitude angle $`\Theta`$ for each vertices of the grid (see **Figure 1** of the [ray tracing algorithm](The-Ray-Tracing-Algorithm) page). 
+- The CS grid uses the spherical coordinates system. The user must specify the radius $`r`$ and the co-latitude angle $`\Theta`$ for each vertex of the grid (see **Figure 1** of the [ray tracing algorithm](The-Ray-Tracing-Algorithm) page). 
 
 - Currently, the software only accepts axis-symmetric grids (around the pole), with an equatorial symmetry. Consequently, you must provide a $`\Theta`$ vector that spans from $`\Theta = 0`$ to $`\Theta = \frac{\pi}{2}`$. 
 
-- The grid should start at the stellar surface. The program will assume the fist value of $`r`$ to be the stellar radius. 
+- The grid must start at the stellar surface. The program will assume the first value of $`r`$ to be the stellar radius. 
 
-- The software only accepts regular grids (not adaptive grids like quadtrees for instance). You can however sample each coordinate non-uniformly to fit your own needs, e.g logarithmically-spaced vertices for the radial direction. 
+- The software only accepts regular grids (not adaptive grids like quad trees for instance). You can however sample each coordinate non-uniformly to fit your own needs, e.g. logarithmically-spaced vertices for the radial direction. 
 
-_Note: The choice of units is left to the user and must be consistent across all inputs. For example, if you choose to specify the radial distances of the CS grid in solar radius (which is a good idea by the way), do not forget to express the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ in $`R_\mathrm{\odot}^{-1}`$ and the $x$ and $y$ pixels coordinates in $`R_\mathrm{\odot}`$, in order to obtain a specific intensity in S.I units._
+_Note: The choice of units is left to the user but must be consistent across all the inputs. For example, if you choose to specify the radial distances of the CS grid in solar radii (which is a good idea by the way), do not forget to express the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ in $`R_\mathrm{\odot}^{-1}`$ and the $x$ and $y$ pixels coordinates in $`R_\mathrm{\odot}`$, in order to obtain a specific intensity in S.I units._
 
 ### Physical properties of the circumstellar matter
 
-- You must provide the source function $`S_\nu`$ and the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ for each vertices of the CS grid and each frequency $`\nu`$.
+- You must provide the source function $`S_\nu`$ and the extinction coefficient $`\kappa_\nu^\mathrm{ext}`$ for each vertex of the CS grid and each frequency $`\nu`$.
 
-- Along with the main `RTSpyce` class, we also provide two modules, called `gas` and `dust`. The contains functions that will help you to compute the continuum source function and extinction coefficient for a wide variety of dust and gas. _**(Documentation to come)**_
+- Along with the main `RTSPyCE` class, we also provide two modules, called `gas` and `dust`. These modules contain functions that will help you to compute the continuum source function and extinction coefficient for a wide variety of dust and gas. _**(Documentation to come)**_
 
 ### The image plane
 
-- The software only accepts two 1D-array array, for the $`x`$ and $`y`$ coordinate of each pixel, respectively. The main reason for this is for you to be able to compute the specific intensity map of any pixel distribution. This becomes quite handy if you are interested in optimising the pixel sampling of your image plane (see the [pixel sampling](Pixel-Sampling) page)
+- The software only accepts two 1D-array for the $`x`$ and $`y`$ coordinate of each pixel. The main reason for this is for you to be able to compute the specific intensity map of any pixel distribution. This becomes quite handy if you are interested in optimising the pixel sampling of your image plane (see the [pixel sampling](Pixel-Sampling) page)
 
 - Because of the axis-symmetric symmetry, only the inclination $`i`$ is required to define the orientation of image plane.
 
@@ -68,6 +68,6 @@ _Note: The choice of units is left to the user and must be consistent across all
 
 ### The stellar intensity 
 
-- At its current state, the software only accept a single central spherical source that emits an isotropic radiation. The user must then only specify the stellar specific intensity $`I_{\nu, \mathrm{\star}}`$, for each frequency. 
+- At its current state, the software only accepts a single central spherical source, with an isotropic radiation. You must then only specify the stellar specific intensity $`I_{\nu, \mathrm{\star}}`$, for each frequency point. 
 
 - The `planck` module implements the blackbody radiations $`B_\nu(T)`$ or $`B_\lambda(T)`$. We are also working on a `stellar_radiation` module for you to be able to use stellar atmosphere models. _**(The module is working but I'm not satisfied yet with its interface, so use it cautiously)**_
