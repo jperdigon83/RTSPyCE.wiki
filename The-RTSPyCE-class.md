@@ -4,7 +4,7 @@ The software in encapsulated in the `RTSPyCE` class that can be simply called as
 foo = RTSPyCE(r, theta)
 ```
 
-Here `foo` is an instance of the `RTSpyce` class. The instance is initialised with the circumstellar (CS) grid.
+Here `foo` is an instance of the `RTSPyCE` class. The instance is initialised with the circumstellar (CS) grid.
 
 The class contains several methods that allow you to independently perform each step of the [ray tracing algorithm](The-Ray-Tracing-Algorithm). This allows you to have more control on what to update when modelling an object:
 
