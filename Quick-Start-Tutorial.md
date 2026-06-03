@@ -56,7 +56,7 @@ import numpy as np
 import math as mt
 import matplotlib.pyplot as plt
 	
-from rtspyce import RTSpyce
+from rtspyce import RTSPyCE
 from planck import planck_function_freq
 import constants as ct
 ```
@@ -152,7 +152,7 @@ y = np.ravel(y)
 We now have all the ingredients. The `RTSpyce` class is initialised with the arrays `r` and `theta` that contain the grid vertices. We can then call the `intensity_map` method to compute and retreive the intensity distribution inside each pixel. We then reshape it in the form of an image $(n_\nu, \, n/2, \, n)$. Finally we copy and concatenate the distribution to obtain the full image of shape $(n_\nu, \, n, \, n)$,
 
 ```python
-foo = RTSpyce(r, theta)
+foo = RTSPyCE(r, theta)
 
 intensity_map = foo.intensity_map(x, y, incl, S, Kext, I_star)
 intensity_map = intensity_map.reshape(nnu, n_half, n)
