@@ -1,11 +1,4 @@
----
-title: The RTSPyCE class
----
-
-
-
-
-The software in encapsulated in the `RTSPyCE` that can be simply called as follows:
+The software in encapsulated in the `RTSPyCE` class that can be simply called as follows:
 
 ```python
 foo = RTSPyCE(r, theta)
