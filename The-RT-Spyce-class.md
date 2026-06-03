@@ -5,15 +5,15 @@ title: The RTSPyCE class
 
 
 
-The software in encapsulated in the `RTSpyce` that can be simply called as follows:
+The software in encapsulated in the `RTSPyCE` that can be simply called as follows:
 
 ```python
-foo = RTSpyce(r, theta)
+foo = RTSPyCE(r, theta)
 ```
 
 Here `foo` is an instance of the `RTSpyce` class. The instance is initialised with the circumstellar (CS) grid.
 
-The class contains several methods that allows you to independently perform independently each step of the [ray tracing algorithm](The-Ray-Tracing-Algorithm). This allows you to have more control on what to update when modelling an object:
+The class contains several methods that allow you to independently perform each step of the [ray tracing algorithm](The-Ray-Tracing-Algorithm). This allows you to have more control on what to update when modelling an object:
 
 ```python
 s, r_s, theta_s, idx_star = foo.intersections_with_grid(x, y, incl)
