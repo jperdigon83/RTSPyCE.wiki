@@ -1,25 +1,3 @@
----
-title: Pixel Sampling
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 Eventually, you might want to compute physical observables from the intensity maps and, in general, these physical observables rely on the spatial integration of these maps. The integral of a function $`f(x, y)`$ of the $`(x, \, y)`$ plane can usually be approximated with the following mid-point rule,
 
 ```math
